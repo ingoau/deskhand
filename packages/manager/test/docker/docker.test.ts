@@ -15,7 +15,7 @@ import { buildStandin, imageExists, STANDIN_IMAGE } from "./standin.js";
 const docker = new Docker();
 const instance = `t${Math.random().toString(36).slice(2, 8)}`;
 const network = `deskhand-test-${instance}`;
-const HELPER = "busybox:1.37";
+const HELPER = "busybox:1.38";
 // Host paths must exist on the Docker host: use a directory inside the repo (mounted at the same path in scripts/dev).
 const repoRoot = fileURLToPath(new URL("../../../../", import.meta.url));
 const hostDir = path.join(repoRoot, "tmp", `docker-test-${instance}`);

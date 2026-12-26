@@ -51,7 +51,7 @@ async function containerOf(desktopId: string) {
 /** uid:gid:mode of the Docker host's /dev/kvm (null when absent), read by a throwaway helper (the test runner may be in a container). */
 async function hostKvmStat(): Promise<string | null> {
   const c = await docker.createContainer({
-    Image: "busybox:1.37",
+    Image: "busybox:1.38",
     Cmd: ["sh", "-c", "if [ -c /hostdev/kvm ]; then stat -c %u:%g:%a /hostdev/kvm; else echo none; fi"],
     Labels: { owner: "deskhand-dev", [LABELS.instance]: instance },
     HostConfig: { Binds: ["/dev:/hostdev:ro"], NetworkMode: "none" },

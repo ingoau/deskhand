@@ -78,7 +78,7 @@ These are read by `compose.yaml` itself, not by the manager.
 | `DESKHAND_MOUNT_ALLOW` | (empty) | Comma-separated absolute host paths. If set, desktops may only mount paths inside them. |
 | `DESKHAND_MOUNT_DENY` | (empty) | Comma-separated absolute host paths that desktops may never mount. The Docker socket is always refused. |
 | `DESKHAND_DOCKER_SOCKET_PATHS` | `/var/run/docker.sock,/run/docker.sock` | Host paths of the Docker socket. They and their parent directories are always refused as mounts. Add yours if it lives elsewhere. |
-| `DESKHAND_HELPER_IMAGE` | `busybox:1.37` | Small image for short-lived helper containers: resolving host paths, copying files and checking for `/dev/kvm`. |
+| `DESKHAND_HELPER_IMAGE` | `busybox:1.38` | Small image for short-lived helper containers: resolving host paths, copying files and checking for `/dev/kvm`. |
 | `TZ`, `LANG` | host shell's values | Passed to every desktop. Without them, desktops use UTC and `C.UTF-8`. |
 
 ## Templates

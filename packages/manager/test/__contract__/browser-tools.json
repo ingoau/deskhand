@@ -1,5 +1,5 @@
 {
-  "playwrightMcp": "0.0.83",
+  "playwrightMcp": "0.0.86",
   "tools": [
     {
       "name": "browser_navigate",
@@ -75,6 +75,10 @@
           "regex": {
             "description": "Regular expression to search for in the page snapshot. Matching is case-sensitive by default; wrap the pattern in slashes to add flags, e.g. \"/error/i\" for case-insensitive. Provide either text or regex, not both.",
             "type": "string"
+          },
+          "maxResults": {
+            "description": "Maximum number of matching items to return. Defaults to returning all matches.",
+            "type": "number"
           },
           "desktop": {
             "type": "string",
@@ -395,12 +399,12 @@
     },
     {
       "name": "browser_wait_for",
-      "description": "Wait for text to appear or disappear or a specified time to pass. Acts on the desktop's own visible Chromium (the user can watch and take over).",
+      "description": "Wait for text to appear or disappear or a specified time to pass. When both text and textGone are provided, waits for the first one to happen. Acts on the desktop's own visible Chromium (the user can watch and take over).",
       "inputSchema": {
         "type": "object",
         "properties": {
           "time": {
-            "description": "The time to wait in seconds, at most 30",
+            "description": "The time to wait in seconds, at most 30. When combined with text or textGone, serves as a timeout for them instead of the default action timeout",
             "type": "number"
           },
           "text": {
@@ -529,6 +533,10 @@
           "filter": {
             "description": "Only return requests whose URL matches this regexp (e.g. \"/api/.*user\").",
             "type": "string"
+          },
+          "all": {
+            "description": "Return all network requests since the beginning of the session, not just since the last navigation. Defaults to false.",
+            "type": "boolean"
           },
           "desktop": {
             "type": "string",

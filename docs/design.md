@@ -134,7 +134,7 @@ Phase 3 (additive): `UiNode.description?`, `UiNode.value?`, `UiNode.z?`, window 
   the Bearer header, or have the manager's own proxy add it); refs from `browser_snapshot` stay valid across calls.
 - Attached to an existing browser, Playwright's "current" tab can be a background tab; clicks then time out
   waiting for "stable". Call `browser_tabs {action: "select", index}` for the visible tab first.
-- 0.0.83 element tools take `target` (ref or selector), not `ref` — pin the version.
+- Since 0.0.83, element tools take `target` (ref or selector), not `ref` — pin the version.
 
 ## Action log (owned by the manager)
 
@@ -383,7 +383,7 @@ coordinate, text?)`, `mouse_move(coordinate)`, `left_mouse_down()`, `left_mouse_
 ## Beyond pixels implementation notes (phase 3)
 
 **browser_\*** (`packages/mcp/src/browser.ts` generic forwarding + curation, `packages/manager/src/browser.ts` Playwright side)
-- `@playwright/mcp` **0.0.83** (pinned exactly, with the `playwright-core` version it uses, `1.64.0-alpha-1790635538000`,
+- `@playwright/mcp` **0.0.86** (pinned exactly, with the `playwright-core` version it uses, `1.66.0-alpha-2026-11-18`,
   imported directly). One connection per desktop, created on the first `browser_*` call: playwright-core
   `connectOverCDP("<daemon>/cdp", {headers: Bearer key, noDefaults: true})`, its default context handed to
   `createConnection(config, contextGetter)`, an in-process MCP client over `InMemoryTransport`. Kept for the desktop's
@@ -398,16 +398,19 @@ coordinate, text?)`, `mouse_move(coordinate)`, `left_mouse_down()`, `left_mouse_
 - **Foreground tab:** before every call (except `browser_handle_dialog`) the manager evaluates
   `document.visibilityState`/`hasFocus()` in each page (700 ms cap per page) and, if the visible page is not the one it
   last made current, calls `browser_tabs {action:"select", index}`. Page indexes match because Playwright MCP tracks the
-  same `BrowserContext`. Tabs opened or switched outside Playwright (the user, pixel `ctrl+1`, `chromium <url>`) are
+  same `BrowserContext`. This needs `noDefaults` to leave focus emulation off, which stopped in 0.0.87
+  (microsoft/playwright#44101: every tab then reports itself visible), so upgrading past 0.0.86 needs another way to
+  find the visible tab. Tabs opened or switched outside Playwright (the user, pixel `ctrl+1`, `chromium <url>`) are
   followed (e2e).
-- **Snapshots:** in 0.0.83 action tools write their page snapshot to a file on the manager and return only a link.
+- **Snapshots:** by default, action tools write their page snapshot to a file on the manager and return only a link.
   `snapshot.mode: "none"` turns that off; agents call `browser_snapshot` (returned inline) when they need refs — the
   instructions and descriptions say so. The only rewrite of forwarded results: Playwright's "New console entries:
   <manager file>" line becomes a pointer to `browser_console_messages`.
 - **Curated set (19):** navigate, navigate_back, snapshot, find, click, type, fill_form, select_option, hover, drag,
   press_key, handle_dialog, file_upload, wait_for, tabs, evaluate, console_messages, network_requests,
   network_request. Each gets the optional `desktop` argument; `filename` parameters are stripped from every schema (they
-  write to the manager's disk) and unknown parameters are refused. `browser_file_upload` `paths` are **desktop** paths:
+  write to the manager's disk), so is `browser_tabs`' `isolatedContext` (the foreground sync only sees the default
+  context, and isolated tabs would close with the connection), and unknown parameters are refused. `browser_file_upload` `paths` are **desktop** paths:
   the files are read through the daemon (as `agent`) into a per-call temp dir on the manager. Every upstream tool must
   be curated or listed in `BROWSER_EXCLUDED` with a reason; the contract test
   (`packages/manager/test/browser-contract.test.ts`, snapshot `test/__contract__/browser-tools.json`) fails otherwise.

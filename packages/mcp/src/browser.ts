@@ -92,8 +92,13 @@ export const BROWSER_EXCLUDED: Record<string, string> = {
   browser_pdf_save: "writes to the manager's filesystem, not the desktop's (print to PDF inside Chromium or use desktop_exec instead)",
 };
 
-/** Properties stripped from every forwarded schema: they name files on the manager's filesystem. */
-export const STRIPPED_PROPS = ["filename"];
+/**
+ * Properties stripped from every forwarded schema:
+ * - filename: names a file on the manager's filesystem.
+ * - isolatedContext (browser_tabs): the manager only follows the desktop's default browser context, so it would
+ *   switch the agent away from an isolated tab on the next call, and the tab would close with the connection.
+ */
+export const STRIPPED_PROPS = ["filename", "isolatedContext"];
 
 const DESKTOP_PROP = {
   type: "string",
@@ -102,7 +107,7 @@ const DESKTOP_PROP = {
 
 const CHANNEL_NOTE = " Acts on the desktop's own visible Chromium (the user can watch and take over).";
 
-/** Builds deskhand's schema for a curated upstream tool: file-name properties removed, `desktop` added. */
+/** Builds deskhand's schema for a curated upstream tool: STRIPPED_PROPS removed, `desktop` added. */
 export function browserSchema(t: UpstreamTool): JsonSchema {
   const s = structuredClone(t.inputSchema) as { properties?: Record<string, unknown>; required?: string[]; [k: string]: unknown };
   const props: Record<string, unknown> = { ...(s.properties ?? {}) };

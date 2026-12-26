@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.7
+# syntax=docker/dockerfile:1.29
 # deskhand desktop image: Xvfb + openbox + tint2 + apps + the control daemon.
 # Build from the repo root:  docker build -f images/desktop/Dockerfile -t deskhand-desktop:dev .
 # Multi-arch (amd64, arm64): every package below exists for both in Debian.

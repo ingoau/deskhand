@@ -204,7 +204,7 @@ Stop the manager for a consistent copy of the database. Desktops keep running.
 
 ```sh
 docker compose stop deskhand
-docker run --rm -v deskhand-data:/data:ro -v "$PWD":/backup busybox:1.37 \
+docker run --rm -v deskhand-data:/data:ro -v "$PWD":/backup busybox:1.38 \
   tar czf /backup/deskhand-data-$(date +%F).tgz -C /data .
 docker compose start deskhand
 
@@ -217,7 +217,7 @@ their owner. Restore on a fresh install (before or instead of the first `docker 
 
 ```sh
 docker volume create deskhand-data
-docker run --rm -v deskhand-data:/data -v "$PWD":/backup busybox:1.37 \
+docker run --rm -v deskhand-data:/data -v "$PWD":/backup busybox:1.38 \
   tar xzf /backup/deskhand-data-2026-10-22.tgz -C /data
 docker load -i deskhand-templates-2026-10-22.tar
 docker compose up -d

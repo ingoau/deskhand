@@ -103,7 +103,7 @@ from the tables above, the manager wins and the mock mirrors it:
 Tests: `pnpm e2e` (mock), `pnpm e2e:real` (real manager, `DESKHAND_RUNTIME=fake`), `pnpm e2e:docker` (real manager +
 `deskhand-desktop:dev` desktops, needs `DEV_DOCKER=1`); `SCREENSHOTS=1 pnpm e2e:docker screenshots` refreshes
 `screenshots/real/`. Run them in the Playwright image:
-`DEV_DOCKER=1 DEV_IMAGE=mcr.microsoft.com/playwright:v1.64.1-noble scripts/dev pnpm --filter @deskhand/dashboard e2e:docker`.
+`DEV_DOCKER=1 DEV_IMAGE=mcr.microsoft.com/playwright:v1.66.1-noble scripts/dev pnpm --filter @deskhand/dashboard e2e:docker`.
 
 ## Suggested additions to `packages/shared`
 
