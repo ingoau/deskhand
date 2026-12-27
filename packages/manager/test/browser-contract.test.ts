@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { BROWSER_EXCLUDED, BROWSER_TOOLS } from "@deskhand/mcp";
+import { BROWSER_EXCLUDED, BROWSER_TOOLS, STRIPPED_PROPS } from "@deskhand/mcp";
 import { listPlaywrightTools, PLAYWRIGHT_MCP_VERSION } from "../src/browser.js";
 import type { FakeRuntime } from "../src/runtime/fake.js";
 import { connectMcp, startManager, tmpDir, type TestManager } from "./helpers.js";
@@ -52,7 +52,7 @@ describe("browser_* contract", () => {
     for (const tool of tools) {
       const props = (tool.inputSchema as { properties?: Record<string, unknown> }).properties ?? {};
       expect(props, tool.name).toHaveProperty("desktop");
-      expect(props, tool.name).not.toHaveProperty("filename");
+      for (const p of STRIPPED_PROPS) expect(props, tool.name).not.toHaveProperty(p);
       expect((tool.inputSchema as { required?: string[] }).required ?? [], tool.name).not.toContain("desktop");
     }
     for (const name of Object.keys(BROWSER_EXCLUDED)) expect(tools.some((x) => x.name === name), name).toBe(false);

@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 /**
  * E2E against the production bundle served by `vite preview` with the mock API, under a sub-path
  * (like the manager with DESKHAND_BASE_PATH=/deskhand). Run inside the Playwright image:
- *   DEV_IMAGE=mcr.microsoft.com/playwright:v1.64.1-noble scripts/dev pnpm --filter @deskhand/dashboard e2e
+ *   DEV_IMAGE=mcr.microsoft.com/playwright:v1.66.1-noble scripts/dev pnpm --filter @deskhand/dashboard e2e
  */
 const PORT = Number(process.env.E2E_PORT ?? 17110);
 const BASE = "/deskhand/";

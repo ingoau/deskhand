@@ -2,7 +2,7 @@
   "name": "deskhand-workspace",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.14.0",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=24"
   },
@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "@types/node": "^24",
-    "typescript": "^7.0.2",
-    "vitest": "^5.0.5"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }

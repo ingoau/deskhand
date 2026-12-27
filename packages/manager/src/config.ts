@@ -292,7 +292,7 @@ export function parseConfig(env: Env = process.env): Config {
     sweepIntervalMs: dur(env.DESKHAND_SWEEP_INTERVAL, "15s", "DESKHAND_SWEEP_INTERVAL"),
     statsIntervalMs: dur(env.DESKHAND_STATS_INTERVAL, "5s", "DESKHAND_STATS_INTERVAL"),
     startTimeoutMs: dur(env.DESKHAND_START_TIMEOUT, "60s", "DESKHAND_START_TIMEOUT"),
-    helperImage: env.DESKHAND_HELPER_IMAGE || "busybox:1.37",
+    helperImage: env.DESKHAND_HELPER_IMAGE || "busybox:1.38",
     chromeSeccomp: runtime === "fake" ? null : loadChromeSeccomp(env),
     agentUid: int(env.DESKHAND_AGENT_UID, 1000, "DESKHAND_AGENT_UID"),
     agentGid: int(env.DESKHAND_AGENT_GID, 1000, "DESKHAND_AGENT_GID"),

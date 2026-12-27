@@ -21,4 +21,16 @@ args=(--rm -i --init --network host
 if [ "${DEV_DOCKER:-0}" = 1 ]; then
   args+=(-v /var/run/docker.sock:/var/run/docker.sock --group-add "$(stat -c %g /var/run/docker.sock)")
 fi
-exec docker run "${args[@]}" "$image" bash -lc 'mkdir -p /home/dev/bin; corepack enable --install-directory /home/dev/bin >/dev/null 2>&1; export PATH=/home/dev/bin:$PATH; exec "$@"' _ "$@"
+exec docker run "${args[@]}" "$image" bash -lc '
+bin=/home/dev/bin
+if ! command -v corepack >/dev/null; then
+  # Images with Node 25+ (the Playwright one) no longer ship corepack: keep our own copy, apart from the
+  # shims above, which point into the node:24 image.
+  bin=/home/dev/corepack/bin
+  [ -x "$bin/corepack" ] || npm install -g --prefix /home/dev/corepack corepack@0.37.0 >/dev/null
+  export PATH="$bin:$PATH"
+fi
+mkdir -p "$bin"
+corepack enable --install-directory "$bin" >/dev/null 2>&1
+export PATH="$bin:$PATH"
+exec "$@"' _ "$@"

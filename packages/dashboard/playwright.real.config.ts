@@ -9,8 +9,8 @@ import { defineConfig, devices } from "@playwright/test";
  *   E2E_RUNTIME=docker real desktops from E2E_DESKTOP_IMAGE (default deskhand-desktop:dev); needs the Docker socket.
  *
  * Run inside the Playwright image (manager and dashboard are built by the web server command):
- *   DEV_IMAGE=mcr.microsoft.com/playwright:v1.64.1-noble scripts/dev pnpm --filter @deskhand/dashboard e2e:real
- *   DEV_DOCKER=1 DEV_IMAGE=mcr.microsoft.com/playwright:v1.64.1-noble scripts/dev pnpm --filter @deskhand/dashboard e2e:docker
+ *   DEV_IMAGE=mcr.microsoft.com/playwright:v1.66.1-noble scripts/dev pnpm --filter @deskhand/dashboard e2e:real
+ *   DEV_DOCKER=1 DEV_IMAGE=mcr.microsoft.com/playwright:v1.66.1-noble scripts/dev pnpm --filter @deskhand/dashboard e2e:docker
  *
  * Everything Docker-side is labelled owner=deskhand-dev with its own instance label, network and container prefix,
  * and removed by the global teardown.

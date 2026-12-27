@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.7
+# syntax=docker/dockerfile:1.29
 # deskhand manager image: manager (API, MCP at /mcp, dashboard static files) + the `deskhand` CLI.
 # Build from the repo root:  docker build -f images/deskhand/Dockerfile -t deskhand:dev .
 # (images/deskhand/Dockerfile.dockerignore keeps the context small.) Multi-arch: amd64, arm64.

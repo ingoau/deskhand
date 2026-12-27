@@ -29,7 +29,11 @@ import type { BrowserCallResult, BrowserProvider, Content, ResolvedDesktop, Upst
 import type { Config } from "./config.js";
 import type { DesktopService } from "./desktops.js";
 
-export const PLAYWRIGHT_MCP_VERSION = "0.0.83";
+/**
+ * Held at 0.0.86: from 0.0.87 Playwright turns on focus emulation even with `noDefaults` (microsoft/playwright#44101),
+ * so every tab reports itself visible and focused and selectForeground can't tell which one the user sees.
+ */
+export const PLAYWRIGHT_MCP_VERSION = "0.0.86";
 
 type McpServer = Awaited<ReturnType<typeof createConnection>>;
 
